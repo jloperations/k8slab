@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>k8slab: retos de Kubernetes para practicar en tu Mac</title>
+<meta name="description" content="40 retos prácticos de Kubernetes en un clúster local. Resuélvelos con kubectl, comprueba el resultado y gana insignias. Gratis para aprender, en español e inglés.">
+<link rel="canonical" href="https://jloperations.github.io/k8slab/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jloperations.github.io/k8slab/">
+<meta property="og:image" content="https://jloperations.github.io/k8slab/logo/linkedin-portada.png">
+<meta property="og:image:width" content="2256">
+<meta property="og:image:height" content="382">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="k8slab: retos de Kubernetes para practicar en tu Mac">
+<meta property="og:description" content="40 retos prácticos de Kubernetes en un clúster local. Resuélvelos con kubectl, comprueba el resultado y gana insignias. Gratis para aprender, en español e inglés.">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="logo/isotipo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "k8slab", "description": "40 retos prácticos de Kubernetes en un clúster local. Resuélvelos con kubectl, comprueba el resultado y gana insignias. Gratis para aprender, en español e inglés.", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS (Apple Silicon)", "inLanguage": ["es", "en"], "url": "https://github.com/jloperations/k8slab-free", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<style>
+:root { color-scheme: light; --blue: #2b3cff; --ink: #0a0d2e; --paper: #f4f5ff; --lime: #c8ff3d; --amber: #ffb020 }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .alarm { animation: none !important } }
+body { margin: 0; background: var(--blue); color: #fff; font: 1.125rem/1.55 Figtree, system-ui, sans-serif }
+h1, h2, h3 { font-family: "Bricolage Grotesque", Figtree, system-ui, sans-serif; text-wrap: balance; margin: 0; line-height: .98 }
+h1 { font-size: clamp(3rem, 1rem + 7.5vw, 6.75rem); font-weight: 800; letter-spacing: -.035em }
+h2 { font-size: clamp(2.25rem, 1rem + 4vw, 4.25rem); font-weight: 800; letter-spacing: -.03em }
+h3 { font-size: 1.5rem; line-height: 1.15 }
+p { text-wrap: pretty; margin: 1.25rem 0 0; max-width: 34rem }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px }
+.wrap { max-width: 76rem; margin: auto; padding-inline: 1.5rem }
+nav { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem }
+.logo { font: 800 1.5rem "Bricolage Grotesque", system-ui, sans-serif }
+.btn { display: inline-block; font: 700 1.0625rem Figtree, system-ui, sans-serif; text-decoration: none; border: 2px solid currentColor; border-radius: 99px; padding: .75rem 1.5rem; background: transparent; color: inherit; cursor: pointer }
+.btn.go { background: var(--lime); border-color: var(--lime); color: var(--ink) }
+.btn:hover { transform: translateY(-2px) }
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr)); gap: 3rem; align-items: center; padding-block: 3rem 6rem }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem }
+.comb { --w: clamp(2rem, 7.6vw, 3.9rem); --g: .3rem; width: max-content; margin-inline: auto }
+.row { display: flex; gap: var(--g) }
+.row + .row { margin-top: calc(var(--w) * -.27 + var(--g)) }
+.row:nth-child(even) { margin-left: calc((var(--w) + var(--g)) / 2) }
+.cell { width: var(--w); height: calc(var(--w) * 1.1547); padding: 0; border: 0; cursor: pointer; background: rgb(255 255 255 / .92); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background-color .12s, scale .12s }
+.cell.broken { background: var(--amber) }
+.cell:hover, .cell:focus-visible { background: var(--lime); scale: 1.14; outline: 0 }
+.alarm { animation: alarm 1.4s ease-in-out infinite alternate }
+@keyframes alarm { to { background: #ff3d6e } }
+.caption { min-height: 3.2em; text-align: center; margin: 1.5rem auto 0; font-weight: 600 }
+.dark { background: var(--ink); padding-block: 6rem }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 3rem; align-items: center }
+pre { margin: 0; font: clamp(.72rem, 2.9vw, .9rem)/1.9 "JetBrains Mono", ui-monospace, Menlo, monospace; background: #000; color: #fff; border-radius: 1.25rem; padding: 1.75rem; overflow-x: auto; box-shadow: 0 0 0 1px #2c3270 }
+.dim { color: #9aa0cf } .ok { color: var(--lime) } .bad { color: #ff6b8f }
+.light { background: var(--paper); color: var(--ink); padding-block: 6rem }
+.light :focus-visible { outline-color: var(--blue) }
+.medals { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)) }
+.medals li { background: #fff; border-radius: 1.5rem; padding: 2rem; border: 2px solid #dfe2ff }
+.medals li:nth-child(2) { background: var(--lime); border-color: var(--lime) }
+.medals li:nth-child(4) { background: var(--ink); border-color: var(--ink); color: #fff }
+.medals span { display: block; font-size: 3.5rem; line-height: 1; margin-bottom: 1.5rem }
+.medals p { margin-top: .5rem }
+.install { padding-block: 6rem }
+.install pre { background: var(--ink) }
+.install .btn { margin-top: 1.25rem }
+#status { margin-left: .75rem; font-weight: 600 }
+footer { background: var(--ink); color: #9aa0cf; font-size: .9375rem; padding-block: 2.5rem }
+footer p { margin: 0; max-width: 60rem }
+.note { font-size: .9375rem; opacity: .75; margin-top: .5rem }
+form { display: grid; gap: 1rem }
+label { display: grid; gap: .4rem; font-weight: 600 }
+input, textarea { font: inherit; color: #fff; background: #161a45; border: 2px solid #5a62b8; border-radius: .75rem; padding: .75rem 1rem; width: 100% }
+textarea { resize: vertical }
+input:user-invalid, textarea:user-invalid { border-color: #ff6b8f }
+form .btn { justify-self: start }
+.tablist { display: flex; gap: .25rem; overflow-x: auto; margin: 2.5rem 0; border-bottom: 1px solid #333a80; scrollbar-width: none }
+[role=tab] { flex: none; position: relative; font: 700 1.0625rem Figtree, system-ui, sans-serif; color: #b9beee; background: none; border: 0; padding: 1rem 1.1rem; cursor: pointer }
+[role=tab]:hover, [role=tab][aria-selected=true] { color: #fff }
+[role=tab][aria-selected=true]::after { content: ""; position: absolute; inset: auto 0 0; border-bottom: 4px solid var(--lime) }
+[role=tab]:focus-visible { outline-offset: -4px }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
+.feature h3 { font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem); line-height: 1.05 }
+.shot img { display: block; width: 100%; height: auto; border-radius: 1.25rem; border: 1px solid #333a80; box-shadow: 0 2rem 5rem rgb(43 60 255 / .4) }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav aria-label="Principal"><img src="logo/logo-blanco.svg" alt="k8slab" height="40"><span><a class="btn" href="#contacto">Contacto</a> <a class="btn" href="https://github.com/jloperations/k8slab-free">GitHub</a></span></nav>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="h">
+  <div>
+    <h1 id="h">Rompe menos en producción.</h1>
+    <p>40 retos de Kubernetes en un clúster de verdad, en tu Mac. En 11 hay algo roto y te toca encontrarlo.</p>
+    <div class="actions"><a class="btn go" href="#instalar">Instalar gratis</a><a class="btn" href="#demo">Ver cómo es</a></div>
+  </div>
+  <div>
+    <div class="comb"><div class="row" role="group" aria-label="Nivel 0: Contenedores"><button type="button" class="cell" data-t="00-01 · Un contenedor con límites" aria-label="00-01 · Un contenedor con límites"></button><button type="button" class="cell" data-t="00-02 · Imagen que corre como root" aria-label="00-02 · Imagen que corre como root"></button><button type="button" class="cell" data-t="00-03 · Tags mutables, digests inmutables" aria-label="00-03 · Tags mutables, digests inmutables"></button><button type="button" class="cell" data-t="00-04 · Dos contenedores, una red" aria-label="00-04 · Dos contenedores, una red"></button><button type="button" class="cell broken" data-t="00-05 · La imagen que pesa demasiado (roto)" aria-label="00-05 · La imagen que pesa demasiado (roto)"></button><button type="button" class="cell" data-t="00-06 · Del compilador a producción" aria-label="00-06 · Del compilador a producción"></button><button type="button" class="cell" data-t="00-07 · Publicar en el registry local" aria-label="00-07 · Publicar en el registry local"></button><button type="button" class="cell" data-t="00-08 · Precargar una imagen en un nodo" aria-label="00-08 · Precargar una imagen en un nodo"></button></div><div class="row" role="group" aria-label="Nivel 1: Arquitectura"><button type="button" class="cell" data-t="01-01 · Primer pod con etiquetas" aria-label="01-01 · Primer pod con etiquetas"></button><button type="button" class="cell broken alarm" data-t="01-02 · El servicio no responde (roto)" aria-label="01-02 · El servicio no responde (roto)"></button><button type="button" class="cell broken" data-t="01-03 · El pod que no deja de reiniciarse (roto)" aria-label="01-03 · El pod que no deja de reiniciarse (roto)"></button><button type="button" class="cell" data-t="01-04 · Un contexto por entorno" aria-label="01-04 · Un contexto por entorno"></button><button type="button" class="cell" data-t="01-05 · Inventario de imágenes" aria-label="01-05 · Inventario de imágenes"></button><button type="button" class="cell" data-t="01-06 · Del dry-run al apply" aria-label="01-06 · Del dry-run al apply"></button><button type="button" class="cell" data-t="01-07 · Etiquetar solo lo que toca" aria-label="01-07 · Etiquetar solo lo que toca"></button><button type="button" class="cell broken" data-t="01-08 · Pod atascado al arrancar (roto)" aria-label="01-08 · Pod atascado al arrancar (roto)"></button></div><div class="row" role="group" aria-label="Nivel 2: Workloads"><button type="button" class="cell" data-t="02-01 · Despliegue sin cortes" aria-label="02-01 · Despliegue sin cortes"></button><button type="button" class="cell broken" data-t="02-02 · Despliegue roto: vuelve atrás (roto)" aria-label="02-02 · Despliegue roto: vuelve atrás (roto)"></button><button type="button" class="cell" data-t="02-03 · Base de datos con identidad" aria-label="02-03 · Base de datos con identidad"></button><button type="button" class="cell" data-t="02-04 · Un agente en cada nodo" aria-label="02-04 · Un agente en cada nodo"></button><button type="button" class="cell" data-t="02-05 · Procesar un lote en paralelo" aria-label="02-05 · Procesar un lote en paralelo"></button><button type="button" class="cell" data-t="02-06 · Tarea programada sin solapes" aria-label="02-06 · Tarea programada sin solapes"></button><button type="button" class="cell broken" data-t="02-07 · El pod que no pasa de Init (roto)" aria-label="02-07 · El pod que no pasa de Init (roto)"></button><button type="button" class="cell broken" data-t="02-08 · El contenedor al que matan (roto)" aria-label="02-08 · El contenedor al que matan (roto)"></button></div><div class="row" role="group" aria-label="Nivel 3: Configuración"><button type="button" class="cell" data-t="03-01 · Configuración por variables" aria-label="03-01 · Configuración por variables"></button><button type="button" class="cell broken" data-t="03-02 · Error de configuración al crear el contenedor (roto)" aria-label="03-02 · Error de configuración al crear el contenedor (roto)"></button><button type="button" class="cell" data-t="03-03 · Credenciales en un Secret" aria-label="03-03 · Credenciales en un Secret"></button><button type="button" class="cell" data-t="03-04 · Clave privada solo lectura" aria-label="03-04 · Clave privada solo lectura"></button><button type="button" class="cell" data-t="03-05 · Configuración congelada" aria-label="03-05 · Configuración congelada"></button><button type="button" class="cell" data-t="03-06 · El pod que sabe quién es" aria-label="03-06 · El pod que sabe quién es"></button><button type="button" class="cell" data-t="03-07 · Un solo directorio, dos fuentes" aria-label="03-07 · Un solo directorio, dos fuentes"></button><button type="button" class="cell" data-t="03-08 · Secretos que sí se pueden subir a git" aria-label="03-08 · Secretos que sí se pueden subir a git"></button></div><div class="row" role="group" aria-label="Nivel 4: Networking"><button type="button" class="cell" data-t="04-01 · Exponer fuera del clúster" aria-label="04-01 · Exponer fuera del clúster"></button><button type="button" class="cell broken" data-t="04-02 · El servicio rechaza conexiones (roto)" aria-label="04-02 · El servicio rechaza conexiones (roto)"></button><button type="button" class="cell" data-t="04-03 · Alias a un servicio externo" aria-label="04-03 · Alias a un servicio externo"></button><button type="button" class="cell broken" data-t="04-04 · El pod que no resuelve nombres (roto)" aria-label="04-04 · El pod que no resuelve nombres (roto)"></button><button type="button" class="cell" data-t="04-05 · Solo entran los autorizados" aria-label="04-05 · Solo entran los autorizados"></button><button type="button" class="cell broken" data-t="04-06 · Egress denegado: ni DNS (roto)" aria-label="04-06 · Egress denegado: ni DNS (roto)"></button><button type="button" class="cell" data-t="04-07 · Reparto de tráfico con Gateway API" aria-label="04-07 · Reparto de tráfico con Gateway API"></button><button type="button" class="cell" data-t="04-08 · Certificado firmado por una CA local" aria-label="04-08 · Certificado firmado por una CA local"></button></div></div>
+    <p class="caption" id="caption" aria-live="polite">Cada hexágono es un reto. Los naranjas están rotos. Tócalos.</p>
+  </div>
+</section>
+
+<section class="dark" id="demo" aria-labelledby="d">
+  <div class="wrap">
+    <h2 id="d">Esto es lo que puedes hacer.</h2>
+    <div class="tablist" role="tablist" aria-label="Funcionalidades de k8slab"><button type="button" role="tab" id="t-reto" aria-selected="true" tabindex="0">Retos</button><button type="button" role="tab" id="t-check" aria-selected="false" tabindex="-1">Corrección</button><button type="button" role="tab" id="t-pistas" aria-selected="false" tabindex="-1">Pistas</button><button type="button" role="tab" id="t-panel" aria-selected="false" tabindex="-1">Panel web</button><button type="button" role="tab" id="t-insignias" aria-selected="false" tabindex="-1">Insignias</button><button type="button" role="tab" id="t-idioma" aria-selected="false" tabindex="-1">Idiomas</button></div>
+    <div role="tabpanel" aria-labelledby="t-reto" tabindex="0"><div class="feature"><div><h3>03:12. El servicio no responde.</h3><p>Cada reto te pone en una situación concreta, con un objetivo y sus límites. El clúster ya está preparado, o roto, cuando llegas.</p></div><a class="shot" href="galeria/reto.jpg" target="_blank" rel="noopener"><img src="galeria/reto.jpg" width="1360" height="760" loading="lazy" alt="El reto 01-02 en el panel, con su situación y los botones"></a></div></div><div role="tabpanel" aria-labelledby="t-check" tabindex="0" hidden><div class="feature"><div><h3>Sabes al momento qué falta.</h3><p>El check mira el estado real del clúster, no lo que has tecleado. Te dice línea a línea qué está bien y qué sigue roto.</p></div><a class="shot" href="galeria/correccion.jpg" target="_blank" rel="noopener"><img src="galeria/correccion.jpg" width="1360" height="760" loading="lazy" alt="Resultado de Check en la consola del panel, con aciertos y fallos"></a></div></div><div role="tabpanel" aria-labelledby="t-pistas" tabindex="0" hidden><div class="feature"><div><h3>Un empujón, no la respuesta.</h3><p>Tres pistas por reto, de menos a más concretas. Cada una resta 5 XP, así que piénsatelo. Con hint-ai recibes preguntas guía sin perder puntos.</p></div><a class="shot" href="galeria/pistas.jpg" target="_blank" rel="noopener"><img src="galeria/pistas.jpg" width="1360" height="760" loading="lazy" alt="Una pista mostrada en la consola del panel"></a></div></div><div role="tabpanel" aria-labelledby="t-panel" tabindex="0" hidden><div class="feature"><div><h3>Todo a la vista en el navegador.</h3><p>k8slab ui abre un panel local con el mapa de retos, los enunciados y botones para arrancar, comprobar y pedir pistas.</p></div><a class="shot" href="galeria/mapa.jpg" target="_blank" rel="noopener"><img src="galeria/mapa.jpg" width="1360" height="760" loading="lazy" alt="Mapa de retos del panel web, con progreso de ejemplo"></a></div></div><div role="tabpanel" aria-labelledby="t-insignias" tabindex="0" hidden><div class="feature"><div><h3>Tu progreso, en medallas.</h3><p>XP, niveles que se desbloquean y 12 insignias. Una vez ganada, no se pierde.</p></div><a class="shot" href="galeria/insignias.jpg" target="_blank" rel="noopener"><img src="galeria/insignias.jpg" width="1360" height="760" loading="lazy" alt="Pantalla de insignias del panel, con progreso de ejemplo"></a></div></div><div role="tabpanel" aria-labelledby="t-idioma" tabindex="0" hidden><div class="feature"><div><h3>En español o en inglés.</h3><p>Cambia con k8slab lang en, o desde el selector del panel. Retos, pistas, soluciones y correcciones cambian a la vez.</p></div><a class="shot" href="galeria/ingles.jpg" target="_blank" rel="noopener"><img src="galeria/ingles.jpg" width="1360" height="760" loading="lazy" alt="El panel de k8slab en inglés, con progreso de ejemplo"></a></div></div>
+    <p class="note">Capturas del panel con un progreso de ejemplo. Púlsalas para ampliar.</p>
+  </div>
+</section>
+
+<section class="light" aria-labelledby="i">
+  <div class="wrap">
+    <h2 id="i">Colecciona insignias.</h2>
+    <p>Se ganan resolviendo y no se pierden. Haz captura y presume.</p>
+    <ul class="medals"><li><span aria-hidden="true">🐣</span><h3>Primer pod</h3><p>Supera tu primer reto</p></li><li><span aria-hidden="true">🧠</span><h3>Sin ayuda</h3><p>5 retos sin una sola pista</p></li><li><span aria-hidden="true">⚡</span><h3>Contrarreloj</h3><p>En menos de la mitad del tiempo estimado</p></li><li><span aria-hidden="true">🔧</span><h3>Apagafuegos</h3><p>5 cosas rotas arregladas</p></li><li><span aria-hidden="true">⭐</span><h3>100, 500, 1000 XP</h3><p>Puntos que no te regala nadie</p></li><li><span aria-hidden="true">🏆</span><h3>Nivel completo</h3><p>Una por cada uno de los 5</p></li></ul>
+  </div>
+</section>
+
+<section class="wrap install split" id="instalar" aria-labelledby="in">
+  <div>
+    <h2 id="in">Tu clúster te espera.</h2>
+    <p>Necesitas un Mac con Apple Silicon, 8 GB de RAM (mejor 16) y 20 GB libres. El instalador añade con Homebrew lo que falte, crea un clúster de 4 nodos y apunta tu <code>kubectl</code> a él.</p>
+    <p>Aún no está probado en un Mac limpio. Si falla, <a href="https://github.com/jloperations/k8slab-free/issues">abre un issue</a>.</p>
+  </div>
+  <div>
+    <pre tabindex="0"><code id="cmds">git clone https://github.com/jloperations/k8slab-free.git
+cd k8slab-free
+./install.sh --check
+./install.sh
+source .venv/bin/activate</code></pre>
+    <button type="button" class="btn go" id="copy">Copiar comandos</button><span id="status" role="status"></span>
+  </div>
+</section>
+
+<section class="dark" id="contacto" aria-labelledby="c">
+  <div class="wrap split">
+    <div>
+      <h2 id="c">Escríbeme.</h2>
+      <p>Dudas, fallos, ideas de retos. Al enviar se abre tu programa de correo con el mensaje preparado.</p>
+      <p>O directamente a <a href="mailto:k8slabs@proton.me">k8slabs@proton.me</a></p>
+    </div>
+    <form id="form" action="mailto:k8slabs@proton.me" method="post" enctype="text/plain">
+      <label>Nombre <input name="nombre" autocomplete="name" required maxlength="80"></label>
+      <label>Asunto <input name="asunto" required maxlength="120"></label>
+      <label>Mensaje <textarea name="mensaje" rows="5" required maxlength="1500"></textarea></label>
+      <button class="btn go">Abrir correo</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><p>Gratis para aprender por tu cuenta, no es código abierto (<a href="https://github.com/jloperations/k8slab-free/blob/main/LICENSE">licencia</a>). No es un curso, un simulador de examen ni material oficial. Sin relación con la CNCF ni la Linux Foundation.</p></div>
+</footer>
+<script type="module">
+const $ = id => document.getElementById(id);
+const show = e => { const c = e.target.closest(".cell"); if (c) $("caption").textContent = c.dataset.t; };
+for (const type of ["pointerover", "focusin", "click"]) document.querySelector(".comb").addEventListener(type, show);
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("cmds").innerText.trim()); $("status").textContent = "Copiado"; }
+  catch { $("status").textContent = "No se pudo copiar"; }
+});
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const q = new URLSearchParams({ subject: `[k8slab] ${f.get("asunto")}`, body: `${f.get("mensaje")}\n\n${f.get("nombre")}` });
+  location.href = `mailto:k8slabs@proton.me?` + q.toString().replaceAll("+", "%20");
+});
+const tabs = [...document.querySelectorAll("[role=tab]")];
+const select = tab => {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.ariaSelected = on; t.tabIndex = on ? 0 : -1;
+    document.querySelector(`[role=tabpanel][aria-labelledby="${t.id}"]`).hidden = !on;
+  }
+  tab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+};
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => select(tab));
+  tab.addEventListener("keydown", e => {
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const t = tabs[(next + tabs.length) % tabs.length];
+    select(t); t.focus({ preventScroll: true });
+  });
+});
+</script>
+</body>
+</html>
