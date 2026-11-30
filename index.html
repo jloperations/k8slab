@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>k8slab: retos de Kubernetes para practicar en tu Mac</title>
+<title>k8slab: retos de Kubernetes para Mac y Windows</title>
 <meta name="description" content="40 retos prácticos de Kubernetes en un clúster local. Resuélvelos con kubectl, comprueba el resultado y gana insignias. Gratis para aprender, en español e inglés.">
 <link rel="canonical" href="https://jloperations.github.io/k8slab/">
 <meta property="og:type" content="website">
@@ -13,14 +13,14 @@
 <meta property="og:image:width" content="2256">
 <meta property="og:image:height" content="382">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="k8slab: retos de Kubernetes para practicar en tu Mac">
+<meta property="og:title" content="k8slab: retos de Kubernetes para Mac y Windows">
 <meta property="og:description" content="40 retos prácticos de Kubernetes en un clúster local. Resuélvelos con kubectl, comprueba el resultado y gana insignias. Gratis para aprender, en español e inglés.">
 <meta property="og:locale" content="es_ES">
 <link rel="icon" href="logo/isotipo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "k8slab", "description": "40 retos prácticos de Kubernetes en un clúster local. Resuélvelos con kubectl, comprueba el resultado y gana insignias. Gratis para aprender, en español e inglés.", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS (Apple Silicon)", "inLanguage": ["es", "en"], "url": "https://github.com/jloperations/k8slab-free", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "k8slab", "description": "40 retos prácticos de Kubernetes en un clúster local. Resuélvelos con kubectl, comprueba el resultado y gana insignias. Gratis para aprender, en español e inglés.", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS (Apple Silicon), Windows (WSL2)", "inLanguage": ["es", "en"], "url": "https://github.com/jloperations/k8slab-free", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <style>
 :root { color-scheme: light; --blue: #2b3cff; --ink: #0a0d2e; --paper: #f4f5ff; --lime: #c8ff3d; --amber: #ffb020 }
 * { box-sizing: border-box }
@@ -69,6 +69,9 @@ pre { margin: 0; font: clamp(.72rem, 2.9vw, .9rem)/1.9 "JetBrains Mono", ui-mono
 .install { padding-block: 6rem }
 .install pre { background: var(--ink) }
 .install .btn { margin-top: 1.25rem }
+.install pre { margin-top: .75rem }
+.install .next { margin-top: 2.5rem }
+.install > div { min-width: 0 }
 #status { margin-left: .75rem; font-weight: 600 }
 .plans { padding-block: 6rem }
 .tiers { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) }
@@ -112,7 +115,7 @@ form .btn { justify-self: start }
 <section class="wrap hero" aria-labelledby="h">
   <div>
     <h1 id="h">Rompe menos en producción.</h1>
-    <p>40 retos de Kubernetes en un clúster de verdad, en tu Mac. En 11 hay algo roto y te toca encontrarlo.</p>
+    <p>40 retos de Kubernetes en un clúster de verdad, en tu Mac o en tu Windows. En 11 hay algo roto y te toca encontrarlo.</p>
     <div class="actions"><a class="btn go" href="#instalar">Instalar gratis</a><a class="btn" href="#demo">Ver cómo es</a></div>
   </div>
   <div>
@@ -169,16 +172,25 @@ form .btn { justify-self: start }
 <section class="wrap install split" id="instalar" aria-labelledby="in">
   <div>
     <h2 id="in">Tu clúster te espera.</h2>
-    <p>Necesitas un Mac con Apple Silicon, 8 GB de RAM (mejor 16) y 20 GB libres. El instalador añade con Homebrew lo que falte, crea un clúster de 4 nodos y apunta tu <code>kubectl</code> a él.</p>
-    <p>Aún no está probado en un Mac limpio. Si falla, <a href="https://github.com/jloperations/k8slab-free/issues">abre un issue</a>.</p>
+    <p><strong>Mac:</strong> Apple Silicon, 8 GB de RAM (mejor 16) y 20 GB libres.</p>
+    <p><strong>Windows:</strong> 10 u 11 con virtualización activada (usa WSL2), 16 GB de RAM recomendados y 20 GB libres.</p>
+    <p>El instalador añade lo que falte, crea un clúster de 4 nodos y apunta tu <code>kubectl</code> a él.</p>
+    <p>Aún no está probado en un Mac limpio ni en un PC con Windows 10 u 11 (sí en Windows Server con WSL2). Si falla, <a href="https://github.com/jloperations/k8slab-free/issues">abre un issue</a>.</p>
   </div>
   <div>
+    <h3>En Mac</h3>
     <pre tabindex="0"><code id="cmds">git clone https://github.com/jloperations/k8slab-free.git
 cd k8slab-free
 ./install.sh --check
 ./install.sh
 source .venv/bin/activate</code></pre>
-    <button type="button" class="btn go" id="copy">Copiar comandos</button><span id="status" role="status"></span>
+    <button type="button" class="btn go" data-copy="cmds">Copiar comandos</button>
+    <h3 class="next">En Windows (PowerShell)</h3>
+    <pre tabindex="0"><code id="cmds-win">iwr https://raw.githubusercontent.com/jloperations/k8slab-free/main/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
+    <button type="button" class="btn go" data-copy="cmds-win">Copiar comandos</button>
+    <p class="note">Después, todo se usa desde la terminal de Ubuntu que instala WSL.</p>
+    <span id="status" role="status"></span>
   </div>
 </section>
 
@@ -205,10 +217,11 @@ source .venv/bin/activate</code></pre>
 const $ = id => document.getElementById(id);
 const show = e => { const c = e.target.closest(".cell"); if (c) $("caption").textContent = c.dataset.t; };
 for (const type of ["pointerover", "focusin", "click"]) document.querySelector(".comb").addEventListener(type, show);
-$("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText($("cmds").innerText.trim()); $("status").textContent = "Copiado"; }
-  catch { $("status").textContent = "No se pudo copiar"; }
-});
+for (const b of document.querySelectorAll("[data-copy]"))
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($(b.dataset.copy).innerText.trim()); $("status").textContent = "Copiado"; }
+    catch { $("status").textContent = "No se pudo copiar"; }
+  });
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
