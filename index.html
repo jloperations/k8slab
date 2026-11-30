@@ -36,6 +36,8 @@ a { color: inherit }
 :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px }
 .wrap { max-width: 76rem; margin: auto; padding-inline: 1.5rem }
 nav { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem }
+nav { flex-wrap: wrap; gap: .75rem }
+@media (max-width: 30rem) { nav .btn { padding: .35rem .8rem; font-size: .9375rem } }
 .logo { font: 800 1.5rem "Bricolage Grotesque", system-ui, sans-serif }
 .btn { display: inline-block; font: 700 1.0625rem Figtree, system-ui, sans-serif; text-decoration: none; border: 2px solid currentColor; border-radius: 99px; padding: .75rem 1.5rem; background: transparent; color: inherit; cursor: pointer }
 .btn.go { background: var(--lime); border-color: var(--lime); color: var(--ink) }
@@ -68,6 +70,21 @@ pre { margin: 0; font: clamp(.72rem, 2.9vw, .9rem)/1.9 "JetBrains Mono", ui-mono
 .install pre { background: var(--ink) }
 .install .btn { margin-top: 1.25rem }
 #status { margin-left: .75rem; font-weight: 600 }
+.plans { padding-block: 6rem }
+.tiers { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) }
+.tiers > li { display: flex; flex-direction: column; background: var(--ink); border-radius: 1.5rem; padding: 2rem }
+.tiers > li.free { background: #fff; color: var(--ink) }
+.free :focus-visible { outline-color: var(--blue) }
+.tiers h3 { font-size: 2.25rem }
+.state { margin: 0 0 1.25rem; align-self: flex-start; font-weight: 700; font-size: .875rem; border-radius: 99px; padding: .2rem .8rem; border: 2px solid var(--amber); color: var(--amber) }
+.free .state { background: var(--lime); border-color: var(--lime); color: var(--ink) }
+.tiers p.for { margin-top: .75rem }
+.tiers ul { list-style: none; padding: 0; margin: 1.5rem 0 2rem }
+.tiers ul li { position: relative; padding-left: 1.6rem; margin-top: .6rem }
+.tiers ul li::before { content: ""; position: absolute; left: 0; top: .4em; width: .75rem; height: .866rem; background: var(--amber); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%) }
+.tiers .free ul li::before { background: var(--blue) }
+.tiers .btn { margin-top: auto; text-align: center }
+.free .btn { background: var(--ink); border-color: var(--ink); color: #fff }
 footer { background: var(--ink); color: #9aa0cf; font-size: .9375rem; padding-block: 2.5rem }
 footer p { margin: 0; max-width: 60rem }
 .note { font-size: .9375rem; opacity: .75; margin-top: .5rem }
@@ -89,7 +106,7 @@ form .btn { justify-self: start }
 </head>
 <body>
 <header class="wrap">
-  <nav aria-label="Principal"><img src="logo/logo-blanco.svg" alt="k8slab" height="40"><span><a class="btn" href="#contacto">Contacto</a> <a class="btn" href="https://github.com/jloperations/k8slab-free">GitHub</a></span></nav>
+  <nav aria-label="Principal"><img src="logo/logo-blanco.svg" alt="k8slab" height="40"><span><a class="btn" href="#planes">Planes</a> <a class="btn" href="#contacto">Contacto</a> <a class="btn" href="https://github.com/jloperations/k8slab-free">GitHub</a></span></nav>
 </header>
 <main>
 <section class="wrap hero" aria-labelledby="h">
@@ -121,6 +138,34 @@ form .btn { justify-self: start }
   </div>
 </section>
 
+<section class="wrap plans" id="planes" aria-labelledby="pl">
+  <h2 id="pl">Empieza gratis. Sigue cuando quieras.</h2>
+  <ul class="tiers">
+    <li class="free">
+      <p class="state">Disponible</p>
+      <h3>Gratis</h3>
+      <p class="for">Para aprender por tu cuenta.</p>
+      <ul><li>40 retos en 5 niveles</li><li>Corrección contra tu clúster y pistas</li><li>XP, 12 insignias y panel web</li><li>En español e inglés</li></ul>
+      <a class="btn" href="#instalar">Empezar gratis</a>
+    </li>
+    <li>
+      <p class="state">Próximamente</p>
+      <h3>Premium</h3>
+      <p class="for">Para seguir donde termina lo gratis.</p>
+      <ul><li>Más niveles: almacenamiento, scheduling, escalado y seguridad</li><li>Observabilidad, operación y GitOps</li><li>Incidentes y postmortem</li></ul>
+      <a class="btn go" href="#contacto" data-asunto="Avisadme de Premium">Avisadme de Premium</a>
+    </li>
+    <li>
+      <p class="state">Próximamente</p>
+      <h3>Empresas</h3>
+      <p class="for">Para formar a un equipo.</p>
+      <ul><li>Practicar averías antes de verlas en producción</li><li>Licencia para usarlo en la empresa</li><li>Talleres de diagnóstico, si os encajan</li></ul>
+      <a class="btn go" href="#contacto" data-asunto="Empresas">Hablar con nosotros</a>
+    </li>
+  </ul>
+  <p class="note">Premium y Empresas están en preparación: su contenido puede cambiar y aún no tienen precio ni fecha.</p>
+</section>
+
 <section class="wrap install split" id="instalar" aria-labelledby="in">
   <div>
     <h2 id="in">Tu clúster te espera.</h2>
@@ -140,7 +185,7 @@ source .venv/bin/activate</code></pre>
 <section class="dark" id="contacto" aria-labelledby="c">
   <div class="wrap split">
     <div>
-      <h2 id="c">Escríbeme.</h2>
+      <h2 id="c">Escríbenos.</h2>
       <p>Dudas, fallos, ideas de retos. Al enviar se abre tu programa de correo con el mensaje preparado.</p>
       <p>O directamente a <a href="mailto:k8slabs@proton.me">k8slabs@proton.me</a></p>
     </div>
@@ -170,6 +215,8 @@ $("form").addEventListener("submit", e => {
   const q = new URLSearchParams({ subject: `[k8slab] ${f.get("asunto")}`, body: `${f.get("mensaje")}\n\n${f.get("nombre")}` });
   location.href = `mailto:k8slabs@proton.me?` + q.toString().replaceAll("+", "%20");
 });
+for (const a of document.querySelectorAll("[data-asunto]"))
+  a.addEventListener("click", () => { $("form").elements.asunto.value = a.dataset.asunto; });
 const tabs = [...document.querySelectorAll("[role=tab]")];
 const select = tab => {
   for (const t of tabs) {
